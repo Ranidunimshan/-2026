@@ -1,1 +1,142 @@
+<!DOCTYPE html><html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ඉසිවර වසන්තය 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;600;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet"><style>
+:root {
+    --primary: #d32f2f;
+    --secondary: #fbc02d;
+    --bg: #fff9c4;
+    --dark: #3e2723;
+    --light: #fff;
+}
 
+body {
+    margin:0;
+    font-family:'Abhaya Libre', serif;
+    background:var(--bg);
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav {
+    position:fixed;
+    width:100%;
+    top:0;
+    background:var(--primary);
+    text-align:center;
+    padding:12px;
+    z-index:1000;
+}
+nav a {
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+    font-family:Poppins;
+}
+
+/* HERO */
+#home {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+    background:linear-gradient(#d32f2f,#b71c1c);
+}
+
+.hero-title {
+    font-size:4rem;
+    color:var(--secondary);
+}
+
+/* SUN ANIMATION */
+.sun {
+    position:absolute;
+    bottom:-150px;
+    width:200px;
+    height:200px;
+    background:radial-gradient(circle,#ffeb3b,#fbc02d);
+    border-radius:50%;
+    animation:sunrise 4s ease-out forwards;
+}
+
+@keyframes sunrise {
+    from { bottom:-150px; opacity:0; }
+    to { bottom:50px; opacity:1; }
+}
+
+/* PARTICLES */
+.particle {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:gold;
+    border-radius:50%;
+    animation:float 6s infinite ease-in;
+}
+
+@keyframes float {
+    from { transform:translateY(0); opacity:1; }
+    to { transform:translateY(-600px); opacity:0; }
+}
+
+/* SECTION */
+section {
+    padding:100px 20px;
+}
+
+/* AGENDA */
+.agenda-item {
+    background:white;
+    margin:10px auto;
+    max-width:700px;
+    padding:15px;
+    border-left:5px solid red;
+}
+
+/* GRID */
+.games {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+.game {
+    background:white;
+    padding:20px;
+    text-align:center;
+}
+
+</style></head><body><nav>
+<a href="#home">මුල් පිටුව</a>
+<a href="#agenda">න්‍යාය පත්‍රය</a>
+<a href="#games">තරඟ</a>
+</nav><section id="home">
+<div class="sun"></div>
+<h1 class="hero-title">ඉසිවර වසන්තය 2026</h1>
+<p># Batch 08</p>
+</section><section id="agenda">
+<h2>න්‍යාය පත්‍රය</h2>
+<div class="agenda-item">පොල්තෙල් පහන දැල්වීම - 8.30</div>
+<div class="agenda-item">පිළිගැනීමේ නැටුම - 8.45</div>
+</section><section id="games">
+<h2>තරඟ</h2>
+<div class="games">
+<div class="game">ගෝනි පැනීම</div>
+<div class="game">කඹ ඇදීම</div>
+</div>
+</section><script>
+// PARTICLE GENERATOR
+for(let i=0;i<40;i++){
+    let p=document.createElement('div');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(3+Math.random()*5)+'s';
+    document.body.appendChild(p);
+}
+</script></body>
+</html>
